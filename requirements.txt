@@ -1,0 +1,6 @@
+streamlit
+openai
+docling
+qdrant-client[fastembed]
+ragas==0.4.3
+langchain-community<0.4
