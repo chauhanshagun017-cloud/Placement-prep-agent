@@ -1,39 +1,46 @@
-# PlacementPrep Agent
+# PlacementPrep
 
-Finds resume skill gaps and gives feedback on mock interview answers.
-Tools: Docling (reads the resume), Qdrant (searches notes), Groq API (writes), Ragas (tests), Streamlit (web page).
+An AI interview preparation app that compares a resume with a job description, highlights skill gaps and gives feedback on mock interview answers.
 
-## Step by step (Windows)
+## Features
 
-1. Install Python 3.12 from python.org. Tick **Add Python to PATH**.
-2. Install VS Code. Unzip or place these files in a folder called `placementprep` and open it (File > Open Folder).
-3. Open Terminal > New Terminal and run these one by one:
+- **Skill-gap analysis:** matched and missing skills, with interview questions for the role
+- **Mock interview feedback:** based on a set of study notes using retrieval (RAG)
+- **Evaluation script:** measures how well feedback is supported by the notes
 
-       python -m venv venv
-       venv\Scripts\activate
-       pip install -r requirements.txt
+## Tech stack
 
-   If activate is blocked, choose "Command Prompt" as the terminal type. Installing can take a long time.
-   On Mac/Linux use `source venv/bin/activate`.
-4. Get an API key at https://console.groq.com/keys
-5. In the same terminal (Command Prompt), set it:
+Python, Streamlit, Docling, Qdrant, FastEmbed, Groq API, Ragas
 
-       set GROQ_API_KEY=paste_your_key_here
+## How it works
 
-   PowerShell: `$env:GROQ_API_KEY="paste_your_key_here"`. Mac/Linux: `export GROQ_API_KEY=...`
-   Set it again each time you open a new terminal. Never write the key inside a code file.
-6. Run `streamlit run app.py`. A page opens in your browser. The first run downloads models, so wait.
-7. Upload your resume, paste a job description, then try the mock interview.
-8. Add your own interview notes to `notes.md`, one blank line between topics. Restart the app.
-9. Run `python evaluate.py`. Write down the average score.
-10. Create a repository on github.com, choose "uploading an existing file", and drag in these files (not the `venv` folder).
+1. Docling converts the resume PDF into text.
+2. The model compares it with the job description.
+3. For mock answers, Qdrant retrieves the closest notes and the model writes feedback from them.
 
-## Understand each file
+## Getting started
 
-- `core.py`: the logic. Start reading here.
-- `app.py`: the web page.
-- `evaluate.py`: the quality test.
+Requires Python 3.12 and a [Groq API key](https://console.groq.com/keys).
+
+```bash
+python -m venv venv
+venv\Scripts\activate        # macOS/Linux: source venv/bin/activate
+pip install -r requirements.txt
+```
+
+Set the `GROQ_API_KEY` environment variable, then run:
+
+```bash
+streamlit run app.py
+python evaluate.py           # optional quality check
+```
+
+## Limitations
+
+- Small set of notes and only three evaluation questions
+- Free API usage limits apply
+- Feedback can be wrong or incomplete
 
 ## Privacy
 
-Resume text is sent to Groq's API. Remove phone numbers and addresses, especially on a free tier.
+Resume text is sent to Groq's API. Remove personal contact details before uploading.
